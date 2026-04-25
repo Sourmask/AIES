@@ -1,6 +1,6 @@
 sol = []
 
-for s in range(0,10):   # leading ≠ 0
+for s in range(1,10):   # leading ≠ 0
     for e in range(0,10):
         if e == s: continue
 
@@ -10,7 +10,7 @@ for s in range(0,10):   # leading ≠ 0
             for d in range(0,10):
                 if d in (s,e,n): continue
 
-                for m in range(0,10):   # leading ≠ 0
+                for m in range(1,10):   # leading ≠ 0
                     if m in (s,e,n,d): continue
 
                     for o in range(0,10):

@@ -81,3 +81,5 @@ while True:
     if is_full(board):
         print("Draw!")
         break
+
+    
