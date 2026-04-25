@@ -1,0 +1,59 @@
+:- dynamic yes/1, no/1.
+
+go :-
+    hypothesis(Disease),
+    write('I believe that the patient has: '),
+    write(Disease), nl,
+    undo.
+
+% -------- Hypotheses --------
+hypothesis(cold) :- cold.
+hypothesis(flu) :- flu.
+hypothesis(allergy) :- allergy.
+hypothesis(covid) :- covid.
+hypothesis(unknown).
+
+% -------- Rules --------
+cold :-
+    verify(headache),
+    verify(runny_nose),
+    verify(sneezing),
+    verify(sore_throat).
+
+flu :-
+    verify(fever),
+    verify(headache),
+    verify(body_ache),
+    verify(chills).
+
+allergy :-
+    verify(sneezing),
+    verify(runny_nose),
+    verify(itchy_eyes).
+
+covid :-
+    verify(fever),
+    verify(cough),
+    verify(loss_of_taste),
+    verify(breathing_problem).
+
+% -------- Ask --------
+ask(Question) :-
+    write('Does the patient have: '),
+    write(Question), write('? (y/n) '), nl,
+    read(Response),
+    ( Response == y
+      -> assert(yes(Question))
+      ;  assert(no(Question)), fail ).
+
+% -------- Verify --------
+verify(Symptom) :-
+    ( yes(Symptom) -> true
+    ; no(Symptom)  -> fail
+    ; ask(Symptom)
+    ).
+
+% -------- Undo --------
+undo :- retract(yes(_)), fail.
+undo :- retract(no(_)), fail.
+undo.
